@@ -1,170 +1,128 @@
 #include <stdio.h>
-float nCn(float k, float l);
-float caPrUn(int h);
 
-float cAcd(int k, int l);
-float cApe(int j, int l);
-float cAA(int m, int l);
-float cES(int l);
-
-void nCl(float k);
+// Prototipos de funciones unificados y corregidos
+float calcular(int unidad, const char * actividad, float Ponderado);
+float promedioUnidad(int unidad);
+float cES(int unidad);
+void nCl(float nota);
+float nCn(float nota, float unidad);
 
 int main (){
-    int NU=3;
-    float prT=0, prFn=0;
-    for(int h=1; h<=NU; h++ ){
-        prT+=caPrUn(h);
+    int NU = 3;
+    float prT = 0, prFn = 0;
+    
+    for(int unidad = 1; unidad <= NU; unidad++ ){
+        prT += promedioUnidad(unidad);
     }
-    prFn=nCn(prT, NU);
+    
+    prFn = nCn(prT, NU);
     nCl(prFn);
+    
     return 0;
 }
 
-//Calcular Promedio Unidad 
-float caPrUn(int h){
-    int nAcd, nApe, nAA;
-    float pAcd, pApe, pAA, pES, prUn=0;
-    //ACDs
-    do {
-        printf("Cuantos ACD hay en la unidad %i\n", h);
-        scanf("%i", &nAcd);
-        if (nAcd<=0){
-            printf ("XXXXXXXXXXXX  Ingrese una cantidad valida  XXXXXXXXXXXX\n");
-        }
-    }while (nAcd<=0);
-    pAcd=cAcd(nAcd, h);
-
-    //APEs
-    do {
-        printf("Cuantos APE hay en la unidad %i\n", h);
-            scanf ("%i", &nApe);
-            if (nApe<=0){
-                printf ("XXXXXXXXXXXX  Ingrese una cantidad valida  XXXXXXXXXXXX\n");
-            }
-    }while(nApe<=0);
-    pApe=cApe(nApe, h);
-    //AA
-    do {
-        printf("Cuantos AA hay en la unidad %i\n", h);
-            scanf ("%i", &nAA);
-            if (nApe<=0){
-                printf ("XXXXXXXXXXXX  Ingrese una cantidad valida  XXXXXXXXXXXX\n");
-            }
-    }while(nAA<=0);
-    pAA=cAA(nAA, h);
-    //ES
-    pES=cES(h);
-    //Total
-    prUn+=pAcd+pApe+pAA+pES;
+// Calcular Promedio de la unidad 
+float promedioUnidad(int unidad){
+    float pAcd, pApe, pAA, pES, prUn = 0;
     
-    printf ("El promedio de la unidad %i es de %.2f\n", h, prUn);
+    // ACDs (20%)
+    pAcd = calcular(unidad, "ACD", 0.2);
+    // APEs (25%)
+    pApe = calcular(unidad, "APE", 0.25);
+    // AA (20%)
+    pAA = calcular(unidad, "AA", 0.2);
+    // ES (35%)
+    pES = cES(unidad);
     
-
+    prUn = pAcd + pApe + pAA + pES;
+    
+    printf("El promedio de la unidad %i es de %.2f\n\n", unidad, prUn);
     return prUn;
 }
 
-//Calcular ponderado Acd
-float cAcd(int k, int l){
-    float nAcd, pAcd=0;
-    for (int i=1; i<= k; i++){
-        do {
-            printf("Nota del Acd %i\n", i);
-            scanf ("%f", &nAcd);
-            if (nAcd<0||nAcd>10){
-                printf ("XXXXXXXXXXXX  Ingrese una nota entre 0 a 10  XXXXXXXXXXXX \n");
-            }
-        }
-        while (nAcd<0||nAcd>10);
-        pAcd+=nAcd;
-    }
-    pAcd=(pAcd/k)*.2;
-    printf ("Para esta unidad %i el ponderado de ACD es %.2f\n",l , pAcd);
-    return pAcd;
-}
-
-//Calcular ponderado Ape
-float cApe(int k, int l){
-    float nApe, pApe=0;
-    for (int i=1; i<= k; i++){
-        do {
-            printf("Nota del Ape %i\n", i);
-            scanf ("%f", &nApe);
-            if (nApe<0||nApe>10){
-                printf ("Ingrese una nota entre 0 a 10 \n");
-            }
-        }
-        while (nApe<0||nApe>10);
-        pApe+=nApe;
-    }
-    pApe=(pApe/k)*.25;
-    printf ("Para esta unidad %i el ponderado de APE es %.2f\n",l , pApe);
-    return pApe;
-}
-
-//Calcular ponderado AA
-float cAA(int m, int l){
-    float nAA, pAA=0;
-    for (int i=1; i<= m; i++){
-        do {
-            printf("Nota del Ape %i\n", i);
-            scanf ("%f", &nAA);
-            if (nAA<0||nAA>10){
-                printf ("Ingrese una nota entre 0 a 10 \n");
-            }
-        }
-        while (nAA<0||nAA>10);
-        pAA+=nAA;
-    }
-    pAA=(pAA/m)*.2;
-    printf ("Para esta unidad %i el ponderado de AA es %.2f\n",l , pAA);
-    return pAA;
-}
-
-//Calcular ponderado ES
-float cES(int l){
-    float a, nA, nP, f;
-    do{
-        printf ("en un rango del 1 al 100, cual es el porcentaje del ABP\n");
-        scanf ("%f", &a);
-    } while(a<0||a>100);
-    a/=100;
+//Calcula todos los ponderados
+float calcular(int unidad, const char * actividad, float ponderado){
+    int cantidad;
+    float promedio = 0;
+    float notaPromedio = 0;
+    
     do {
-        printf("Nota del ABP\n");
-        scanf ("%f", &nA);
-        if (nA<0||nA>10){
-            printf ("XXXXXXXXXXXX  Ingrese una nota entre 0 a 10  XXXXXXXXXXXX \n");
+        printf("Cuantos %s hay en la unidad %i?\n", actividad, unidad);
+        scanf("%i", &cantidad);
+        if (cantidad <= 0){
+            printf("XXXXXXXXXXXX  Ingrese una cantidad valida  XXXXXXXXXXXX\n");
         }
-    }while (nA<0||nA>10);
-    nA*=a;
+    } while (cantidad <= 0);
+    
+    float notas;
+    for (int individual = 1; individual <= cantidad; individual++){
+        do {
+            printf("Nota del %s %i (en un rango de 0 a 10):\n", actividad, individual);
+            scanf("%f", &notas);
+            if (notas < 0 || notas > 10){
+                printf("Ingrese una nota entre 0 a 10 \n");
+            }
+        } while (notas < 0 || notas > 10);
+        
+        promedio += notas;
+    }
+    
+    notaPromedio = (promedio / cantidad) * ponderado;
+    printf("Para esta unidad %i el ponderado de %s es %.2f\n\n", unidad, actividad, notaPromedio);
+    return notaPromedio;
+}
+
+// Calcular ponderado Evaluacion Sumativa
+float cES(int unidad){
+    float porcentajeAbp, notaAbp, notaPortafolio, notaEs;
+    
     do {
-        printf("Nota del Portafolio\n");
-        scanf ("%f", &nP);
-        if (nP<0||nP>10){
-            printf ("XXXXXXXXXXXX  Ingrese una nota entre 0 a 10  XXXXXXXXXXXX \n");
+        printf("En un rango del 1 al 100, cual es el porcentaje del ABP?\n");
+        scanf("%f", &porcentajeAbp);
+    } while(porcentajeAbp < 0 || porcentajeAbp > 100);
+    
+    porcentajeAbp /= 100;
+    
+    do {
+        printf("Nota del ABP (0-10):\n");
+        scanf("%f", &notaAbp);
+        if (notaAbp < 0 || notaAbp > 10){
+            printf("XXXXXXXXXXXX  Ingrese una nota entre 0 a 10  XXXXXXXXXXXX \n");
         }
-    }while (nP<0||nP>10);
-    nP*=(1-a);
-    f=nP+nA;
-    f*=0.35;
-    printf ("Para esta unidad %i el ponderado de la ES sera %.2f\n", l, f);
-    return f;
+    } while (notaAbp < 0 || notaAbp > 10);
+    notaAbp *= porcentajeAbp;
+    
+    do {
+        printf("Nota del Portafolio (0-10):\n");
+        scanf("%f", &notaPortafolio);
+        if (notaPortafolio < 0 || notaPortafolio > 10){
+            printf("XXXXXXXXXXXX  Ingrese una nota entre 0 a 10  XXXXXXXXXXXX \n");
+        }
+    } while (notaPortafolio < 0 || notaPortafolio > 10);
+    
+    notaPortafolio *= (1 - porcentajeAbp);
+    
+    notaEs = notaPortafolio + notaAbp;
+    notaEs *= 0.35;
+    
+    printf("Para esta unidad %i el ponderado de la ES sera %.2f\n\n", unidad, notaEs);
+    return notaEs;
 }
 
-//Nota cualitativa
-void nCl(float k){
-    if(k>=7){
-        printf ("Aprobado\n");
-    } else if(k>=2.5){
-        printf("supletorio\n");
-    }
-    else{
-        printf("Reprobado\n");
+// Nota cualitativa
+void nCl(float nota){
+    if(nota >= 7){
+        printf("Estado: Aprobado\n");
+    } else if(nota >= 2.5){
+        printf("Estado: Supletorio\n");
+    } else {
+        printf("Estado: Reprobado\n");
     }
 }
 
-//Nota cuantitativa
-float nCn(float k, float l){
-        k/=l;
-    printf("El promedio final es %.2f\n", k);
-    return k;
+// Nota cuantitativa
+float nCn(float nota, float unidad){
+    nota /= unidad;
+    printf("\nEl promedio final es %.2f\n", nota);
+    return nota;
 }
